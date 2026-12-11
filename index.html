@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoPoints - Recycle, scan, earn, track</title>
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #222;
+    background: #fff;
+    margin: 0;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+  header { background: #2e7d32; color: #fff; padding: 15px 0; }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+  header a { color: #fff; text-decoration: none; }
+  header h1 { font-size: 24px; margin: 0; }
+  nav a { margin-left: 15px; font-size: 15px; }
+  nav a:hover { text-decoration: underline; }
+  section { padding: 30px 0; border-bottom: 1px solid #ddd; }
+  h2 { color: #2e7d32; font-size: 24px; }
+  h3 { font-size: 18px; }
+  .box {
+    border: 1px solid #ccc;
+    background: #f9f9f9;
+    padding: 15px;
+    margin: 15px 0;
+  }
+  .green-box { background: #e8f5e9; border: 1px solid #a5d6a7; }
+  button, .button {
+    background: #2e7d32;
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+  button:hover, .button:hover { background: #1b5e20; }
+  button:disabled { background: #999; cursor: not-allowed; }
+  .button-secondary { background: #fff; color: #2e7d32; border: 1px solid #2e7d32; }
+  input[type="text"], input[type="email"], input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0 15px 0;
+    border: 1px solid #999;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+  label { font-weight: bold; }
+  ul { padding-left: 20px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+  th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  th { background: #eee; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  .points { font-size: 32px; font-weight: bold; color: #2e7d32; }
+  .small { font-size: 14px; color: #555; }
+  footer { padding: 20px 0; background: #eee; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1><a href="#top">EcoPoints</a></h1>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#try">Try it</a>
+      <a href="#map">Map</a>
+      <a href="#who">Who it's for</a>
+      <a href="#plan">Our plan</a>
+      <a href="#join">Join EcoPoints</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+
+  <!-- Hero -->
+  <section>
+    
+    <h2>Recycle. Scan. Earn. Track.</h2>
+    <p>Bring your plastic, paper or old electronics to a registered drop off point. Staff scan your QR code, you get points, and you can see every bit you've recycled in one place.</p>
+    <p>
+      <a class="button" href="#try">Try a pretend drop-off</a>
+      <a class="button button-secondary" href="#how">See how it works</a>
+    </p>
+
+    <div class="box green-box">
+      <p><b>Example account</b></p>
+      <p>Your EcoPoints: <span class="points">105</span></p>
+      <p>+30 from your last drop-off</p>
+      <table>
+        <tr><th>What you recycled</th><th>Points</th></tr>
+        <tr><td>Plastic, 3 kg</td><td>+30</td></tr>
+        <tr><td>Paper, 6 kg</td><td>+30</td></tr>
+        <tr><td>Old phone</td><td>+25</td></tr>
+        <tr><td>Paper, 4 kg</td><td>+20</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="why">
+    <h2>Why is recycling so hard to keep up?</h2>
+    <p>Most people want to recycle. These four things get in the way.</p>
+    <ul>
+      <li>Where do I even take old batteries? Does that place take paper too?</li>
+      <li>I recycled all month and nothing happened. No thanks, no feedback, nothing.</li>
+      <li>Collection sites and sponsors have no shared, simple way to record who took part.</li>
+      <li>Paper records get lost or don't match, so nobody really knows how much was collected.</li>
+    </ul>
+  </section>
+
+  <section id="how">
+    <h2>One simple trip, five steps</h2>
+    <p>EcoPoints doesn't own the recycling sites. We work with approved partners and add the digital part on top.</p>
+    <ol>
+      <li><b>Find</b> - Open the map and pick a nearby site that takes what you have.</li>
+      <li><b>Drop</b> - Bring your plastic, paper or e waste to the site.</li>
+      <li><b>Scan</b> - Staff check it, enter the weight or count, and scan your QR code.</li>
+      <li><b>Earn</b> - Points land in your account using clear, published rules.</li>
+      <li><b>Track</b> - See your history, your balance and the rewards you can claim.</li>
+    </ol>
+  </section>
+
+  <section id="try">
+    <h2>Try a pretend drop-off</h2>
+    <p>Pick a material, set how much you're bringing, then let the "staff" scan your code. Watch the receipt fill up.</p>
+
+    <div class="box">
+      <h3>1. What are you bringing?</h3>
+      <p>
+        <label><input type="radio" name="mat" value="plastic" checked> Plastic (by the kg, 10 points per kg)</label><br>
+        <label><input type="radio" name="mat" value="paper"> Paper (by the kg, 5 points per kg)</label><br>
+        <label><input type="radio" name="mat" value="ewaste"> E-waste (per item, 25 points per item)</label>
+      </p>
+
+      <h3>2. How much?</h3>
+      <p>
+        <label for="qty">Amount:</label>
+        <input type="number" id="qty" value="1" min="1" max="10" style="width: 80px;">
+        <span id="preview">= 10 points</span>
+      </p>
+
+      <h3>3. Hand it over for scanning</h3>
+      <div class="box" style="background:#fff; width: 120px; height: 120px; text-align: center; line-height: 120px;">QR code</div>
+      <p class="small">In real life, the site staff scan this after checking your items.</p>
+      <p><button id="scanBtn" type="button">Scan my QR code</button></p>
+      <p id="msg"></p>
+    </div>
+
+    <div class="box">
+      <h3>Drop-off receipt</h3>
+      <p><b>EcoPoints</b></p>
+      <ul id="lines"><li>Nothing yet. Pick a material and scan!</li></ul>
+      <p>Balance: <b><span id="balance">0</span> points</b></p>
+      <p class="small">Points rules: plastic 10 pts per kg, paper 5 pts per kg, e waste 25 pts per item. Every scan gets its own ID and there's a limit per visit, which stops the same drop-off being counted twice.</p>
+    </div>
+
+    <h3>Spend your points</h3>
+    <table>
+      <tr><th>Reward</th><th>Cost</th><th></th></tr>
+      <tr><td>Free tea at a partner cafe</td><td>50 points</td><td><button class="redeem" data-cost="50" data-name="Free tea" disabled>Redeem</button></td></tr>
+      <tr><td>10% off a reusable bottle</td><td>100 points</td><td><button class="redeem" data-cost="100" data-name="Bottle discount" disabled>Redeem</button></td></tr>
+      <tr><td>Sponsor plants a sapling</td><td>150 points</td><td><button class="redeem" data-cost="150" data-name="Sapling" disabled>Redeem</button></td></tr>
+    </table>
+    <p class="small">Rewards are from our sponsor businesses. Check the app for the latest offers.</p>
+  </section>
+
+  <section id="map">
+    <h2>Find a drop off point</h2>
+    <p>Each site below shows what it accepts, when it's open, and what to do when you get there.</p>
+    <p>
+      <button class="chip" data-filter="all" type="button">Everything</button>
+      <button class="chip" data-filter="plastic" type="button">Plastic</button>
+      <button class="chip" data-filter="paper" type="button">Paper</button>
+      <button class="chip" data-filter="ewaste" type="button">E waste</button>
+    </p>
+    <div id="siteList"></div>
+    <div class="box" id="siteCard">
+      <h3>Pick a site</h3>
+      <p>Click a site name above to see what that site takes and when it's open.</p>
+    </div>
+    <p class="small">All sites on this list are checked. Sites that stop running are taken off the list.</p>
+  </section>
+
+  <section id="who">
+    <h2>Who EcoPoints is for</h2>
+    <p>Four groups, each getting something different out of the same scan.</p>
+    <div class="grid">
+      <div class="box">
+        <h3>People who recycle</h3>
+        <p>Households and families, students, workers and neighbours.</p>
+        <p><b>You get:</b> points, rewards and a record of what you've done.</p>
+      </div>
+      <div class="box">
+        <h3>Collection partners</h3>
+        <p>Recycling depots, community and council sites, approved e-waste handlers.</p>
+        <p><b>You get:</b> more visitors and tidy digital records.</p>
+      </div>
+      <div class="box">
+        <h3>Businesses and sponsors</h3>
+        <p>Shops and brands, employers, schools and universities.</p>
+        <p><b>You get:</b> campaigns people join, with clear reports.</p>
+      </div>
+      <div class="box">
+        <h3>Recycling companies</h3>
+        <p>Collectors and processors, waste management firms.</p>
+        <p><b>You get:</b> better coordination and checked collection records.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>What's inside the app</h2>
+    <p>Five parts, each with one job.</p>
+    <ul>
+      <li><b>QR check at drop off</b> - Site staff scan your code and record what you brought, by weight or count. Every drop off can be traced, and nobody claims twice.</li>
+      <li><b>Points and rewards</b> - Points are added once a drop off is checked. See your balance and claim offers. A reason to come back next week.</li>
+      <li><b>Your recycling history</b> - Look back at every drop off and which materials you recycled. Real feedback on your habit.</li>
+      <li><b>Drop off map</b> - Sites, accepted materials, opening hours and instructions, all in one list. No more guessing where to go.</li>
+      <li><b>Partner dashboard</b> - Approved partners see collection records and simple reports. Better day to day decisions for sites.</li>
+    </ul>
+  </section>
+
+  <section id="vision">
+    <h2>Our vision</h2>
+    <div class="box green-box">
+      <p><b>"We want recycling to be a simple, trusted and rewarding everyday habit."</b></p>
+      <p>Our mission is to connect people, drop off points, recycling companies and sponsors through one open platform that checks recycling activity, rewards people for taking part, and turns it into useful data.</p>
+      <p class="small">Our vision, from the Group 21 business plan</p>
+    </div>
+    <ul>
+      <li>Build an easy, phone first app with QR checks and a drop off map</li>
+      <li>Sign up and check a reliable network of collection partners</li>
+      <li>Keep people coming back with points, offers and community challenges</li>
+      <li>Give partners clear activity reports</li>
+      <li>Pay our own way while protecting your data and keeping rewards fair</li>
+    </ul>
+  </section>
+
+  <section id="trust">
+    <h2>How we keep it fair</h2>
+    <p>A points system only works if people trust it. These are the rules we hold ourselves to.</p>
+    <p>We started in one area, and we grow where the numbers show it's working. We'd rather be a little slow than make promises we can't keep.</p>
+    <ul>
+      <li><b>No double claims</b> - Unique scan IDs, staff only permissions, limits per visit and regular checks of anything unusual.</li>
+      <li><b>Only the data we need</b> - Encrypted connections, backups, role based access and a clear privacy notice. Nothing extra collected.</li>
+      <li><b>Honest about impact</b> - We report what we actually measure, like checked drop offs and recorded weight, not guesses about the planet.</li>
+      <li><b>Mistakes get fixed</b> - A clear way to correct errors and raise complaints, with published rules for how points are counted.</li>
+    </ul>
+  </section>
+
+  <section id="plan">
+    <h2>Our first year, step by step</h2>
+    <p>From launch to growing across the country.</p>
+    <table>
+      <tr><th>When</th><th>What</th><th>Details</th></tr>
+      <tr><td>Month 1</td><td>Listen</td><td>Talk to users and partners, choose the first area, check the rules.</td></tr>
+      <tr><td>Months 2-3</td><td>Build</td><td>Design and build the first version, plus partner and privacy guides.</td></tr>
+      <tr><td>Month 4</td><td>Set up sites</td><td>Onboard drop off points and train staff on QR scanning.</td></tr>
+      <tr><td>Months 5-6</td><td>Launch</td><td>Launch the service and measure drop offs, repeat visits, costs and feedback.</td></tr>
+      <tr><td>Months 7-12</td><td>Grow</td><td>Improve the app, sign up sponsors, and expand only if the results support it.</td></tr>
+    </table>
+    <p class="small">Timings are a rough guide. They depend on our team, how ready partners are, and local regulations.</p>
+  </section>
+
+  <section id="business">
+    <h2>Work with us</h2>
+    <p>Three ways organisations can take part. This is also how EcoPoints pays for itself.</p>
+    <div class="grid">
+      <div class="box">
+        <h3>Recycling partnerships</h3>
+        <p>Recycling companies pay a service fee for coordinated drop offs, more participants and checked records.</p>
+        <p><b>For recycling companies</b></p>
+      </div>
+      <div class="box">
+        <h3>Sponsored rewards</h3>
+        <p>Fund an offer, a challenge or a seasonal campaign, and get a clear report of how many people joined in.</p>
+        <p><b>For shops and brands</b></p>
+      </div>
+      <div class="box">
+        <h3>Business subscriptions</h3>
+        <p>Dashboards, campaign tools and participation reports for your own sustainability programme.</p>
+        <p><b>For schools, universities and employers</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <h2>Join EcoPoints</h2>
+    <p>Sign up to start recycling with EcoPoints. Leave your details and we'll set up your account.</p>
+    <p>Recycle, scan, earn. It starts with one drop off.</p>
+    <form id="joinForm">
+      <label for="name">Your name</label>
+      <input type="text" id="name" name="name">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email">
+      <p><b>I'm joining as</b></p>
+      <p>
+        <label><input type="radio" name="role" value="a recycler" checked> A recycler</label><br>
+        <label><input type="radio" name="role" value="a drop-off site"> A drop off site</label><br>
+        <label><input type="radio" name="role" value="a sponsor"> A sponsor</label>
+      </p>
+      <button type="submit">Join EcoPoints</button>
+      <p id="formMsg"></p>
+    </form>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>EcoPoints</b></p>
+    <p>A service by Group 21. EcoPoints is live now.</p>
+  </div>
+</footer>
+
+<script>
+var RULES = {
+  plastic: { label: 'Plastic', pts: 10, unit: 'kg' },
+  paper: { label: 'Paper', pts: 5, unit: 'kg' },
+  ewaste: { label: 'E-waste', pts: 25, unit: 'item' }
+};
+var mat = 'plastic', balance = 0, scans = 0, txn = 1040;
+var LIMIT = 6;
+
+function getMat() {
+  var radios = document.getElementsByName('mat');
+  for (var i = 0; i < radios.length; i++) { if (radios[i].checked) return radios[i].value; }
+  return 'plastic';
+}
+function getQty() {
+  var q = parseInt(document.getElementById('qty').value, 10);
+  if (isNaN(q) || q < 1) q = 1;
+  if (q > 10) q = 10;
+  return q;
+}
+function refresh() {
+  mat = getMat();
+  var qty = getQty();
+  var r = RULES[mat];
+  var unit = qty + ' ' + r.unit + (r.unit === 'item' && qty > 1 ? 's' : '');
+  document.getElementById('preview').textContent = '= ' + (qty * r.pts) + ' points';
+  document.getElementById('balance').textContent = balance;
+  var btns = document.querySelectorAll('.redeem');
+  for (var i = 0; i < btns.length; i++) { btns[i].disabled = balance < parseInt(btns[i].dataset.cost, 10); }
+}
+
+var radios = document.getElementsByName('mat');
+for (var i = 0; i < radios.length; i++) { radios[i].addEventListener('change', refresh); }
+document.getElementById('qty').addEventListener('input', refresh);
+
+document.getElementById('scanBtn').addEventListener('click', function() {
+  var msg = document.getElementById('msg');
+  if (scans >= LIMIT) {
+    msg.textContent = "That's the limit for one visit. Limits like this stop drop-offs being counted twice.";
+    return;
+  }
+  msg.textContent = 'Scanning...';
+  var btn = this;
+  btn.disabled = true;
+  setTimeout(function() {
+    var qty = getQty();
+    var r = RULES[mat];
+    var pts = qty * r.pts;
+    balance += pts; scans++; txn++;
+    var lines = document.getElementById('lines');
+    var empty = lines.querySelector('li');
+    if (lines.children.length === 1 && empty.textContent.indexOf('Nothing yet') === 0) lines.innerHTML = '';
+    var li = document.createElement('li');
+    var unit = qty + ' ' + r.unit + (r.unit === 'item' && qty > 1 ? 's' : '');
+    li.textContent = r.label + ', ' + unit + '  +' + pts + ' points  (Scan ID EP-' + txn + ', checked by site staff)';
+    lines.insertBefore(li, lines.firstChild);
+    msg.textContent = 'Scanned. ' + pts + ' points added to your balance.';
+    btn.disabled = false;
+    refresh();
+  }, 500);
+});
+
+var redeemBtns = document.querySelectorAll('.redeem');
+for (var i = 0; i < redeemBtns.length; i++) {
+  redeemBtns[i].addEventListener('click', function() {
+    var cost = parseInt(this.dataset.cost, 10);
+    if (balance < cost) return;
+    balance -= cost;
+    var lines = document.getElementById('lines');
+    var li = document.createElement('li');
+    li.textContent = this.dataset.name + '  -' + cost + ' points  (Reward redeemed)';
+    lines.insertBefore(li, lines.firstChild);
+    document.getElementById('msg').textContent = 'Redeemed: ' + this.dataset.name + '. Show the code at the partner shop.';
+    refresh();
+  });
+}
+refresh();
+
+var SITES = [
+  { name: 'Green Corner Depot', mats: ['plastic','paper'], hours: 'Mon-Sat, 8am-5pm', how: 'Sort plastic and paper into separate bags. Staff weigh each bag.' },
+  { name: 'Campus Drop Box', mats: ['paper'], hours: 'Weekdays, 9am-4pm', how: 'Flatten boxes and keep paper dry. Ask at the student desk to scan.' },
+  { name: 'E-Safe Collection Hub', mats: ['ewaste'], hours: 'Saturdays, 9am-1pm', how: 'Tape battery ends and wipe old phones first. Counted per item.' },
+  { name: 'Community Hall Bins', mats: ['plastic','ewaste'], hours: 'Every day, 7am-7pm', how: 'Rinse bottles. Small electronics go in the orange bin by the door.' },
+  { name: 'Riverside Market Point', mats: ['plastic','paper','ewaste'], hours: 'Sun, 6am-12pm', how: 'Look for the EcoPoints sign at the market entrance.' }
+];
+var LABEL = { plastic: 'Plastic', paper: 'Paper', ewaste: 'E-waste' };
+var filter = 'all';
+
+function showSites() {
+  var list = document.getElementById('siteList');
+  list.innerHTML = '';
+  SITES.forEach(function(s) {
+    if (filter !== 'all' && s.mats.indexOf(filter) === -1) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = s.name + ' - ' + s.mats.map(function(m){ return LABEL[m]; }).join(', ');
+    btn.style.margin = '0 10px 10px 0';
+    btn.addEventListener('click', function() {
+      document.getElementById('siteCard').innerHTML =
+        '<h3>' + s.name + '</h3>' +
+        '<p><b>Takes:</b> ' + s.mats.map(function(m){ return LABEL[m]; }).join(', ') + '</p>' +
+        '<p><b>Open:</b> ' + s.hours + '</p>' +
+        '<p><b>Before you go:</b> ' + s.how + '</p>' +
+        '<p class="small">Checked site.</p>';
+    });
+    list.appendChild(btn);
+  });
+}
+showSites();
+var chips = document.querySelectorAll('.chip');
+for (var i = 0; i < chips.length; i++) {
+  chips[i].addEventListener('click', function() {
+    filter = this.dataset.filter;
+    showSites();
+  });
+}
+
+document.getElementById('joinForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var name = document.getElementById('name').value.trim();
+  var email = document.getElementById('email').value.trim();
+  var msg = document.getElementById('formMsg');
+  if (!name) { msg.textContent = 'Add your name so we know who to contact.'; document.getElementById('name').focus(); return; }
+  if (!/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = 'Enter an email like name@example.com.'; document.getElementById('email').focus(); return; }
+  var role = 'a recycler';
+  var roles = document.getElementsByName('role');
+  for (var i = 0; i < roles.length; i++) { if (roles[i].checked) role = roles[i].value; }
+  msg.textContent = 'Thanks, ' + name + '! You are on the list as ' + role + '. ';
+  this.reset();
+});
+</script>
+</body>
+</html>
