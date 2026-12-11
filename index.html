@@ -5,69 +5,149 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EcoPoints - Recycle, scan, earn, track</title>
 <style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, Helvetica, sans-serif;
     font-size: 16px;
-    line-height: 1.5;
-    color: #222;
-    background: #fff;
+    line-height: 1.6;
+    color: #263238;
+    background: #fdfefd;
     margin: 0;
   }
-  .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
-  header { background: #2e7d32; color: #fff; padding: 15px 0; }
-  header .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
-  header a { color: #fff; text-decoration: none; }
-  header h1 { font-size: 24px; margin: 0; }
-  nav a { margin-left: 15px; font-size: 15px; }
-  nav a:hover { text-decoration: underline; }
-  section { padding: 30px 0; border-bottom: 1px solid #ddd; }
-  h2 { color: #2e7d32; font-size: 24px; }
-  h3 { font-size: 18px; }
-  .box {
-    border: 1px solid #ccc;
-    background: #f9f9f9;
-    padding: 15px;
-    margin: 15px 0;
+  ::selection { background: #c8e6c9; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 22px; }
+  header {
+    background: linear-gradient(90deg, #1b5e20, #2e7d32);
+    color: #fff;
+    padding: 14px 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 12px rgba(27, 94, 32, 0.35);
   }
-  .green-box { background: #e8f5e9; border: 1px solid #a5d6a7; }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  header a { color: #fff; text-decoration: none; }
+  header h1 { font-size: 25px; margin: 0; letter-spacing: 0.3px; }
+  nav a { margin-left: 4px; font-size: 15px; padding: 7px 13px; border-radius: 999px; transition: background 0.15s; }
+  nav a:hover { background: rgba(255, 255, 255, 0.16); }
+  nav a:last-child { background: #fff; color: #2e7d32; font-weight: bold; margin-left: 10px; }
+  nav a:last-child:hover { background: #e8f5e9; }
+  section { padding: 42px 0; border-bottom: 1px solid #e4ece4; scroll-margin-top: 84px; }
+  h2 { color: #1b5e20; font-size: 27px; position: relative; padding-bottom: 12px; margin: 0 0 20px; }
+  h2::after {
+    content: ""; position: absolute; left: 0; bottom: 0;
+    width: 56px; height: 4px; border-radius: 2px; background: #66bb6a;
+  }
+  h3 { font-size: 19px; color: #1b5e20; }
+  .hero {
+    background: linear-gradient(135deg, #e8f5e9, #f7fcf7);
+    border: 1px solid #c8e6c9;
+    border-radius: 18px;
+    padding: 40px 36px;
+    margin: 28px 0 8px;
+  }
+  .hero h2 { font-size: 37px; margin-bottom: 16px; }
+  .hero > p { font-size: 17px; max-width: 650px; }
+  .box {
+    border: 1px solid #e3eae3;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(38, 50, 56, 0.06);
+    padding: 22px;
+    margin: 18px 0;
+  }
+  .green-box { background: linear-gradient(135deg, #e8f5e9, #f1f8e9); border-color: #c8e6c9; }
+  .receipt { background: #fffdf4; border: 1.5px dashed #b0bec5; box-shadow: none; }
+  #lines { padding-left: 18px; }
+  #lines li { font-family: "Courier New", monospace; font-size: 15px; margin: 6px 0; }
+  #balance { color: #1b5e20; font-size: 20px; }
+  #msg, #formMsg { color: #1b5e20; font-weight: bold; min-height: 1.5em; }
+  .box.qr { border: 2px dashed #2e7d32; border-radius: 12px; color: #2e7d32; font-weight: bold; box-shadow: none; }
   button, .button {
     background: #2e7d32;
     color: #fff;
     border: none;
-    padding: 10px 16px;
+    border-radius: 999px;
+    padding: 11px 24px;
     font-size: 16px;
+    font-weight: 600;
     cursor: pointer;
     text-decoration: none;
     display: inline-block;
+    box-shadow: 0 2px 6px rgba(46, 125, 50, 0.35);
+    transition: background 0.15s, transform 0.15s;
   }
-  button:hover, .button:hover { background: #1b5e20; }
-  button:disabled { background: #999; cursor: not-allowed; }
-  .button-secondary { background: #fff; color: #2e7d32; border: 1px solid #2e7d32; }
+  button:hover, .button:hover { background: #1b5e20; transform: translateY(-1px); }
+  button:disabled { background: #bdbdbd; cursor: not-allowed; box-shadow: none; transform: none; }
+  .button-secondary { background: #fff; color: #2e7d32; border: 2px solid #2e7d32; box-shadow: none; }
+  .button-secondary:hover { background: #e8f5e9; color: #1b5e20; }
+  .chip { background: #fff; color: #2e7d32; border: 2px solid #2e7d32; box-shadow: none; margin: 0 8px 12px 0; }
+  .chip:hover { background: #2e7d32; color: #fff; }
   input[type="text"], input[type="email"], input[type="number"] {
     width: 100%;
-    padding: 8px;
-    margin: 5px 0 15px 0;
-    border: 1px solid #999;
+    padding: 11px 13px;
+    margin: 6px 0 16px 0;
+    border: 1px solid #c8d6c8;
+    border-radius: 10px;
     font-size: 16px;
-    box-sizing: border-box;
+    background: #fff;
   }
+  input[type="text"]:focus, input[type="email"]:focus, input[type="number"]:focus {
+    outline: none;
+    border-color: #2e7d32;
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.18);
+  }
+  input[type="radio"] { accent-color: #2e7d32; width: 17px; height: 17px; vertical-align: -3px; margin-right: 6px; }
   label { font-weight: bold; }
   ul { padding-left: 20px; }
-  table { border-collapse: collapse; width: 100%; margin: 10px 0; }
-  th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-  th { background: #eee; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
-  .points { font-size: 32px; font-weight: bold; color: #2e7d32; }
-  .small { font-size: 14px; color: #555; }
-  footer { padding: 20px 0; background: #eee; }
+  li::marker { color: #2e7d32; }
+  ol { list-style: none; padding-left: 0; counter-reset: step; }
+  ol li { counter-increment: step; position: relative; padding: 10px 0 10px 54px; }
+  ol li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 5px;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: #2e7d32; color: #fff; font-weight: bold;
+    text-align: center; line-height: 36px;
+  }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  th, td { border: 1px solid #dfe7df; padding: 10px 12px; text-align: left; }
+  th { background: #2e7d32; color: #fff; }
+  tr:nth-child(even) td { background: #f4faf4; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid .box { margin: 0; transition: box-shadow 0.15s, transform 0.15s; }
+  .grid .box:hover { box-shadow: 0 6px 18px rgba(38, 50, 56, 0.12); transform: translateY(-2px); }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .hero { padding: 28px 22px; }
+    .hero h2 { font-size: 30px; }
+  }
+  .points { font-size: 42px; font-weight: bold; color: #1b5e20; }
+  .small { font-size: 14px; color: #5f7163; }
+  #join form {
+    background: #fff;
+    border: 1px solid #e3eae3;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(38, 50, 56, 0.06);
+    padding: 26px;
+    margin-top: 18px;
+  }
+  footer {
+    padding: 32px 0;
+    background: linear-gradient(90deg, #14401a, #1b5e20);
+    color: #e8f5e9;
+  }
+  footer p { margin: 4px 0; }
+  footer b { font-size: 19px; }
+  footer .small { color: #a5d6a7; }
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <h1><a href="#top">EcoPoints</a></h1>
+    <h1><a href="#top">&#9851; EcoPoints</a></h1>
     <nav>
       <a href="#how">How it works</a>
       <a href="#try">Try it</a>
@@ -83,7 +163,7 @@
 <div class="wrap">
 
   <!-- Hero -->
-  <section>
+  <section class="hero">
     
     <h2>Recycle. Scan. Earn. Track.</h2>
     <p>Bring your plastic, paper or old electronics to a registered drop off point. Staff scan your QR code, you get points, and you can see every bit you've recycled in one place.</p>
@@ -149,13 +229,13 @@
       </p>
 
       <h3>3. Hand it over for scanning</h3>
-      <div class="box" style="background:#fff; width: 120px; height: 120px; text-align: center; line-height: 120px;">QR code</div>
+      <div class="box qr" style="background:#fff; width: 120px; height: 120px; text-align: center; line-height: 120px;">QR code</div>
       <p class="small">In real life, the site staff scan this after checking your items.</p>
       <p><button id="scanBtn" type="button">Scan my QR code</button></p>
       <p id="msg"></p>
     </div>
 
-    <div class="box">
+    <div class="box receipt">
       <h3>Drop-off receipt</h3>
       <p><b>EcoPoints</b></p>
       <ul id="lines"><li>Nothing yet. Pick a material and scan!</li></ul>
@@ -318,8 +398,8 @@
 
 <footer>
   <div class="wrap">
-    <p><b>EcoPoints</b></p>
-    <p>A service by Group 21. EcoPoints is live now.</p>
+    <p><b>&#9851; EcoPoints</b></p>
+    <p class="small">Recycle. Scan. Earn. Track.</p>
   </div>
 </footer>
 
